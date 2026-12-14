@@ -1,17 +1,11 @@
-const express=require("express");
+const router = require("express").Router();
+const users = require("../controller/userController");
+const { protect, authorizeRoles, ownProfileOrAdmin } = require("../middleware/authMiddleware");
+const adminOnly = authorizeRoles("ADMIN");
 
-const userController = require("../controller/userController");
+router.get("/", protect, adminOnly, users.getAllUsers);
+router.get("/:id", protect, ownProfileOrAdmin, users.getAUser);
+router.patch("/:id", protect, ownProfileOrAdmin, users.updateUser);
+router.delete("/:id", protect, adminOnly, users.deleteUser);
 
-const router=express.Router();
-
-router.post("/me",userController.currentUser);
-
-router.get("/",userController.getAllUsers);
-
-router.get("/:id",userController.getAUser);
-
-router.patch("/:id",userController.updateUser);
-
-router.delete("/:id",userController.deleteUser);
-
-module.exports= router;
+module.exports = router;

@@ -1,36 +1,23 @@
-const userServices =require("../service/authServices");
-const getAllUsers = async (req,res,next) =>{
-    try{
+const users = require("../service/userServices");
 
-    } 
-    catch(error){
-
-    }
+async function getAllUsers(req, res) {
+    const data = await users.getAllUsers();
+    res.json({ success: true, message: "Users fetched successfully", count: data.length, data });
 }
 
-const getAUser= async (req,res,next) =>{
-    try{
-
-    }
-    catch(error){
-
-    }
-}
-const updateUser = async (req,res,next) =>{
-    try{
-
-    }
-    catch{
-        
-    }
+async function getAUser(req, res) {
+    const data = await users.getAUser(req.params.id);
+    res.json({ success: true, message: "User fetched successfully", data });
 }
 
-const deleteUser =async (req,res,next) =>{
-    try{
-
-    }
-    catch(error){
-
-    }
+async function updateUser(req, res) {
+    const data = await users.updateUser(req.params.id, req.user.role, req.body);
+    res.json({ success: true, message: "User updated successfully", data });
 }
-module.exports=userServices;
+
+async function deleteUser(req, res) {
+    await users.deleteUser(req.params.id);
+    res.json({ success: true, message: "User deleted successfully" });
+}
+
+module.exports = { getAllUsers, getAUser, updateUser, deleteUser };
