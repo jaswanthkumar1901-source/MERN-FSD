@@ -20,11 +20,17 @@ app.use(require("./middleware/errorMiddleware"));
 async function start() {
   if (!process.env.JWT_SECRET) throw Error("Missing JWT_SECRET");
   await connect();
-  const server = app.listen(process.env.PORT || 5000, () =>
-    console.log("Listening on port", server.address().port),
-  );
-  server.on("error", (err) => {
-    console.error(err.code);
+  const port = process.env.PORT || 5000;
+  const server = app.listen(port);
+  server.once("listening", () => {
+    console.log("Listening on port", server.address().port);
+  });
+  server.once("error", (err) => {
+    console.error(
+      err.code === "EADDRINUSE"
+        ? "Port " + port + " is already in use. Check the running server before starting another."
+        : "Unable to listen on port " + port + " (" + err.code + ")",
+    );
     process.exit(1);
   });
 }
