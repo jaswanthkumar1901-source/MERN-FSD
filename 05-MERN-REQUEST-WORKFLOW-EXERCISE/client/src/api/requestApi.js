@@ -1,0 +1,12 @@
+import api from "./axiosClient";
+const root = "/requests";
+const path = (id) => root + "/" + encodeURIComponent(id);
+export const mine = () => api.get(root + "/my");
+export const all = () => api.get(root);
+export const read = (id) => api.get(path(id));
+export const create = (body) => api.post(root, body);
+export const edit = (id, body) => api.patch(path(id), body);
+export const submit = (id) => api.patch(path(id) + "/submit");
+export const discard = (id) => api.delete(path(id));
+export const cancel = (id) => api.patch(path(id) + "/cancel");
+export const decide = (id, body) => api.patch(path(id) + "/status", body);
