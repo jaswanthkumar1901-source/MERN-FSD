@@ -13,12 +13,16 @@ export function AuthProvider({ children }) {
   const navigate = useNavigate();
 
   useEffect(() => {
-    let active = true;
     setSessionExpiredHandler(() => {
       setUser(null);
       setStatus('guest');
       navigate('/login', { replace: true, state: { message: 'Session expired. Please log in again.' } });
     });
+    return () => setSessionExpiredHandler(undefined);
+  }, [navigate]);
+
+  useEffect(() => {
+    let active = true;
     getProfile(true).then(response => {
       if (active) { setUser(response.data.data); setStatus('authenticated'); }
     }).catch(error => {
@@ -28,8 +32,8 @@ export function AuthProvider({ children }) {
         if (error.response?.status !== 401) setSessionError(getErrorDetails(error).message);
       }
     });
-    return () => { active = false; setSessionExpiredHandler(undefined); };
-  }, [navigate]);
+    return () => { active = false; };
+  }, []);
 
   const login = async credentials => {
     const response = await loginUser(credentials);

@@ -5,7 +5,7 @@ A React frontend for the Exercise 3 authentication API. It includes registration
 ## Setup
 
 1. Install Node.js 20.19 or later and run `npm install` in this folder.
-2. Replace `https://YOUR-BACKEND.onrender.com` in **both** `vite.config.js` and `vercel.json` with your deployed Exercise 3 Render URL, without a trailing slash. Check its `/health` endpoint first.
+2. Run `node index.js` from the sibling `03-USER_REQUEST_PROBLEM_STATEMENT` directory in a separate terminal. Check `http://127.0.0.1:5000/health`. To use Render locally, set `$env:BACKEND_URL` to your Render origin before starting Vite.
 3. Run `npm run dev` and open the URL printed by Vite (normally `http://localhost:5173`). Restart Vite after changing the proxy target.
 4. Run `npm run build` to check the production build and `npm audit` to check dependencies.
 
@@ -13,7 +13,7 @@ The backend must implement `POST /api/auth/register`, `POST /api/auth/login`, `G
 
 ## Deployment
 
-Import the existing repository into Vercel and select `04-MERN-AUTH-FRONTEND-EXERCISE` as the root directory. Use the Vite framework preset, `npm run build`, and `dist` as the output directory. The first rewrite forwards `/api` to Render; the second serves the SPA for routes such as `/dashboard`. Do not call the Render URL directly from browser code. Production deployment and live cookie behavior must be verified with your own backend and Vercel account.
+Replace `https://YOUR-BACKEND.onrender.com` in `vercel.json` with your Exercise 3 Render origin and verify its `/health` endpoint. Import the existing repository into Vercel and select `04-MERN-AUTH-FRONTEND-EXERCISE` as the root directory. Use the Vite framework preset, `npm run build`, and `dist` as the output directory. The first rewrite forwards `/api` to Render; the second serves the SPA for routes such as `/dashboard`. Do not call the Render URL directly from browser code. Production deployment and live cookie behavior must be verified with your own backend and Vercel account.
 
 ## Testing
 

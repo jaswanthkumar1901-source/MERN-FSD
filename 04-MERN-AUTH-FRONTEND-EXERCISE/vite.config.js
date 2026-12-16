@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// Replace this with your Exercise 3 Render URL, without a trailing slash.
-const BACKEND = 'https://YOUR-BACKEND.onrender.com';
+// Use Exercise 3 locally or set BACKEND_URL to the deployed API origin.
+const BACKEND = 'https://mern-fsd-0swx.onrender.com';
 
 export default defineConfig({
   plugins: [react()],
